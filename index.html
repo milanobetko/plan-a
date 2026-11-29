@@ -31,10 +31,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 header.top{border-bottom:2px solid var(--ink);background:var(--paper)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:44px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-top:6px;padding-bottom:6px}
 .brand{font-family:var(--mo);font-weight:700;font-size:16px;letter-spacing:.14em;background:none;border:0;padding:8px 0}
-.ver{font-family:var(--mo);font-size:12px;color:var(--ink);text-align:right;line-height:1.35;padding-left:10px}
-.ver a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.ver{font-family:var(--mo);color:var(--ink);text-align:right;padding-left:10px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.ver strong{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+.ver .hlG{padding:1px 4px}
+.ver a{font-size:11px;color:var(--grey);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;letter-spacing:.04em;padding:2px 0}
 main{padding:16px 0 40px;min-height:70vh}
 .screen{animation:in .28s ease-out}
 @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
@@ -171,7 +173,7 @@ footer.foot p{margin:0 0 8px}
 <link rel="canonical" href="https://plan-a.sk/">
 </head>
 <body>
-<header class="top"><div class="wrap"><button class="brand" id="home" aria-label="Plán A, späť na úvod">PLÁN A</button><span class="ver">Pripravenosť je Tvoj plán A<br><a href="https://milanobetko.com" target="_blank" rel="noopener">milanobetko.com</a></span></div></header>
+<header class="top"><div class="wrap"><button class="brand" id="home" aria-label="Plán A, späť na úvod">PLÁN A</button><span class="ver"><strong>Pripravenosť je Tvoj <span class="hlG">plán A</span></strong><a href="https://milanobetko.com" target="_blank" rel="noopener">milanobetko.com</a></span></div></header>
 <main><div class="wrap" id="app" tabindex="-1" aria-live="polite"></div></main>
 <footer class="foot"><div class="wrap">
 <p><strong>Tvoje odpovede ostávajú len v tomto zariadení.</strong> Stránka nič neodosiela, nepoužíva cookies ani analytiku.</p>
