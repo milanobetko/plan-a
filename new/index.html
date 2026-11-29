@@ -68,6 +68,8 @@ h3{font-size:24px}
 .by{font-size:16px;color:var(--grey);margin:14px 0 0}
 details.why summary{font-family:var(--tx);font-size:17px;text-transform:none;font-weight:700;min-height:48px;padding:10px 14px}
 details.why{margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:8px;background:none;border:2px solid var(--ink);padding:8px 14px;margin:0 0 12px;font-family:var(--mo);font-weight:700;font-size:16px;min-height:44px;cursor:pointer}
+.back span{font-size:22px;line-height:1}
 .btn.alt{background:var(--paper);color:var(--ink)}
 .btn.sm{width:auto;display:inline-block;min-height:48px;padding:10px 16px;font-size:16px}
 .ref{font:inherit;font-size:15px;background:none;border:0;padding:0;margin:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink);cursor:pointer}
@@ -294,7 +296,7 @@ function partScreen(p){
  var gapSecs={};if(S.done)gaps(S.ans,p).forEach(function(q){gapSecs[q.sec]=1});
  var list=SEC[p].filter(function(s){return !s.plan&&!s.foot}),withGap=list.filter(function(s){return gapSecs[s.id]}),rest=list.filter(function(s){return !gapSecs[s.id]});
  var ordered=withGap.concat(rest);
- var h='<section class="screen"><div class="parthead '+p+'"><p class="claim">Be prepared, or prepare to fail.</p><div class="lab ph" style="color:var(--ink)">Časť <span class="badge">'+NUM[p]+'</span></div><h2>'+PART[p].name+'</h2></div><details class="why"><summary><span>'+(p==='A'?'Prečo sa tým vôbec zaoberať?':'Prečo sa tým zaoberať práve teraz?')+'</span><span class="pm" aria-hidden="true"></span></summary><div class="dbody intro">'+(p==='A'?KOINTRO:AIINTRO)+'</div></details>'+videoBlock(p)+
+ var h='<section class="screen"><button class="back" data-go="intro"><span aria-hidden="true">←</span> Späť na Plán A</button><div class="parthead '+p+'"><p class="claim">Be prepared, or prepare to fail.</p><div class="lab ph" style="color:var(--ink)">Časť <span class="badge">'+NUM[p]+'</span></div><h2>'+PART[p].name+'</h2></div><details class="why"><summary><span>'+(p==='A'?'Prečo sa tým vôbec zaoberať?':'Prečo sa tým zaoberať práve teraz?')+'</span><span class="pm" aria-hidden="true"></span></summary><div class="dbody intro">'+(p==='A'?KOINTRO.replace('<p class="lead">Prečo sa tým vôbec zaoberať?</p>',''):AIINTRO)+'</div></details>'+videoBlock(p)+
  '<div style="height:14px"></div>';
  var mainL=ordered.filter(function(s){return !s.more||gapSecs[s.id]}),moreL=ordered.filter(function(s){return s.more&&!gapSecs[s.id]});
  function sec(s){return '<details id="s-'+s.id+'"><summary><span>'+s.t+'</span>'+'<span class="pm" aria-hidden="true"></span></summary><div class="dbody">'+s.h+'</div></details>'}
