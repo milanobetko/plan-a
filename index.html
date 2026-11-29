@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plán B | Pripraveným šťastie praje</title>
-<meta name="description" content="Test pripravenosti na mimoriadne situácie a hrozby AI doby. 6 otázok, 1 minúta, výsledok s konkrétnymi krokmi. Bez registrácie, odpovede ostávajú vo Tvojom zariadení.">
+<title>Plán A | Pripraveným šťastie praje</title>
+<link rel="canonical" href="https://plan-a.sk/">
+<meta property="og:url" content="https://plan-a.sk/">
+<meta name="description" content="Pripravenosť je Tvoj plán A. Test pripravenosti na mimoriadne situácie a hrozby AI doby. 6 otázok, 1 minúta, výsledok s konkrétnymi krokmi. Bez registrácie, odpovede ostávajú vo Tvojom zariadení.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Plán B | Pripraveným šťastie praje">
-<meta property="og:description" content="Test pripravenosti na mimoriadne situácie a hrozby AI doby. 6 otázok, 1 minúta, výsledok s konkrétnymi krokmi.">
+<meta property="og:title" content="Plán A | Pripraveným šťastie praje">
+<meta property="og:description" content="Pripravenosť je Tvoj plán A. Test na 1 minútu: mimoriadne situácie a hrozby AI doby.">
 <meta property="og:image" content="https://plan-a.sk/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 header.top{border-bottom:2px solid var(--ink);background:var(--paper)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:44px}
 .brand{font-family:var(--mo);font-weight:700;font-size:16px;letter-spacing:.14em;background:none;border:0;padding:8px 0}
-.ver{font-family:var(--mo);font-size:14px;color:var(--grey)}
+.ver{font-family:var(--mo);font-size:12px;color:var(--ink);text-align:right;line-height:1.2;padding-left:10px}
 main{padding:16px 0 40px;min-height:70vh}
 .screen{animation:in .28s ease-out}
 @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
@@ -58,6 +60,16 @@ h3{font-size:24px}
 .sq{margin:10px 0 14px;padding:12px;background:var(--paper);border:2px solid var(--ink);font-family:var(--mo);font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word;user-select:all}
 .sharep{margin-top:26px}
 .btn.shp{background:var(--grn);color:var(--ink)}
+.bigsq{font-size:30px;letter-spacing:2px;line-height:1.2;margin:6px 0 8px}
+.share.top{margin:0 0 18px;background:var(--paper)}
+.gcount{margin:0 0 12px}
+.chal{border:2px solid var(--ink);background:var(--grn);padding:12px 14px;margin:0 0 16px}
+.chal p{margin:0}
+.by{font-size:16px;color:var(--grey);margin:14px 0 0}
+details.why summary{font-family:var(--tx);font-size:17px;text-transform:none;font-weight:700;min-height:48px;padding:10px 14px}
+details.why{margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:8px;background:none;border:2px solid var(--ink);padding:8px 14px;margin:0 0 12px;font-family:var(--mo);font-weight:700;font-size:16px;min-height:44px;cursor:pointer}
+.back span{font-size:22px;line-height:1}
 .btn.alt{background:var(--paper);color:var(--ink)}
 .btn.sm{width:auto;display:inline-block;min-height:48px;padding:10px 16px;font-size:16px}
 .ref{font:inherit;font-size:15px;background:none;border:0;padding:0;margin:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink);cursor:pointer}
@@ -158,15 +170,17 @@ footer.foot p{margin:0 0 8px}
 <link rel="canonical" href="https://plan-a.sk/">
 </head>
 <body>
-<header class="top"><div class="wrap"><button class="brand" id="home" aria-label="Plán B, späť na úvod">PLÁN B</button><span class="ver">verzia 22. 11. 2026</span></div></header>
+<header class="top"><div class="wrap"><button class="brand" id="home" aria-label="Plán A, späť na úvod">PLÁN A</button><span class="ver">Pripravenosť je Tvoj plán A</span></div></header>
 <main><div class="wrap" id="app" tabindex="-1" aria-live="polite"></div></main>
 <footer class="foot"><div class="wrap">
 <p><strong>Tvoje odpovede ostávajú len v tomto zariadení.</strong> Stránka nič neodosiela, nepoužíva cookies ani analytiku.</p>
 <p>Verzia príručky z 22. novembra 2026. Pri udalosti majú prednosť pokyny záchranných zložiek a úradov.</p>
+<p>Pripravil <a href="https://milanobetko.com" target="_blank" rel="noopener">Milan Obetko</a>.</p>
 </div></footer>
 <nav class="bot" aria-label="Hlavná navigácia"><div class="in" id="nav"></div></nav>
 <script>
 /* LOGIC START */
+var BASE='https://plan-a.sk/';
 var NUM={A:'1',B:'2'};
 var QS=[
 {id:'A1',p:'A',q:'Máte doma vodu, jedlo a základné zásoby aspoň na 3 dni pre každého?',s:'Voda 3 až 5 litrov na osobu denne, jedlo bez varenia, rádio, baterky, powerbanky, lieky, hotovosť a kópie dokladov.',sec:'zasoby'},
@@ -180,8 +194,12 @@ var PTS={yes:2,part:1,no:0};
 function calc(ans,p){var pts=0,max=0;QS.forEach(function(q,i){if(q.p!==p)return;var a=ans[i];if(a==='na')return;max+=2;if(a in PTS)pts+=PTS[a]});return {pts:pts,max:max,pct:max?Math.round(pts/max*100):0}}
 function band(pct){return pct>=75?'Si pripravený':pct>=40?'Si na dobrej ceste':'Začínaš'}
 function gaps(ans,p){var no=[],pa=[];QS.forEach(function(q,i){if(q.p!==p)return;if(ans[i]==='no')no.push(q);else if(ans[i]==='part')pa.push(q)});return no.concat(pa).slice(0,3)}
-function shareText(ans){var m={yes:'🟩',part:'🟨',no:'⬛'},r={A:'',B:''};QS.forEach(function(q,i){r[q.p]+=(m[ans[i]]||'⬛')});return 'Plán B '+r.A+' '+r.B+'\nPripravenosť: mimoriadne situácie '+calc(ans,'A').pct+' %, hrozby AI doby '+calc(ans,'B').pct+' %\nA Ty? https://plan-a.sk'}
-var PAGETXT='Plán B 🟩🟨⬛ 🟨⬛🟨\nPripravenosť na prvých 72 hodín a hrozby AI doby? Test na 1 minútu:\nhttps://plan-a.sk';
+function shareText(ans){var m={yes:'🟩',part:'🟨',no:'⬛'},r={A:'',B:''};QS.forEach(function(q,i){r[q.p]+=(m[ans[i]]||'⬛')});return 'Plán A '+r.A+' '+r.B+'\nPripravenosť: mimoriadne situácie '+calc(ans,'A').pct+' %, hrozby AI doby '+calc(ans,'B').pct+' %\nA Ty? Test na 1 minútu:\n'+BASE+'?v='+enc(ans)+'\nPošli to tým, na ktorých Ti záleží.'}
+var PAGETXT='Plán A 🟩🟨⬛ 🟨⬛🟨\nPripravenosť na prvých 72 hodín a hrozby AI doby? Test na 1 minútu:\n'+BASE+'\nPošli to tým, na ktorých Ti záleží.';
+function enc(ans){var m={yes:'2',part:'1',no:'0'};return QS.map(function(q,i){return m[ans[i]]||'0'}).join('')}
+function dec(v){if(!/^[012]{6}$/.test(v||''))return null;var m={'2':'yes','1':'part','0':'no'};return v.split('').map(function(c){return m[c]})}
+function squares(ans){var m={yes:'🟩',part:'🟨',no:'⬛'},r={A:'',B:''};QS.forEach(function(q,i){r[q.p]+=(m[ans[i]]||'⬛')});return r.A+' '+r.B}
+function greens(ans){return ans.filter(function(a){return a==='yes'}).length}
 /* LOGIC END */
 </script>
 <script>
@@ -230,7 +248,8 @@ function renderNav(){
 }
 function introScreen(){
  var started=answered()>0&&!S.done;
- return '<section class="screen"><h1><span class="hlG">Pripraveným</span> šťastie praje</h1><p class="sub">Alebo: Zľahčovanie, obavy, zámerná nevedomosť ani nádej nie sú riešením.</p>'+
+ var chb=(CH&&!S.done)?'<div class="chal"><div class="lab" style="color:var(--ink)">Výzva pre Teba</div><div class="bigsq">'+squares(CH)+'</div><p>Toto je výsledok človeka, ktorý Ti poslal odkaz. <strong>Koľko zelených máš Ty?</strong></p></div>':'';
+ return '<section class="screen">'+chb+'<h1><span class="hlG">Pripraveným</span> šťastie praje</h1><p class="sub">Alebo: Zľahčovanie, obavy, zámerná nevedomosť ani nádej nie sú riešením.</p>'+
  '<div class="cards"><button class="pcard A" data-go="partA"><div class="row"><span class="badge">1</span><span class="t">Mimoriadne situácie</span></div><div class="d">Prvých 72 hodín: výpadky, povodeň, sirény.</div></button>'+
  '<button class="pcard B" data-go="partB"><div class="row"><span class="badge">2</span><span class="t">Hrozby AI doby</span></div><div class="d">Heslá, podvody a informácie bez internetu.</div></button></div>'+
  '<button class="btn" id="start">'+(S.done?'Pozrieť výsledok':started?'Pokračovať v teste':'Spustiť test (1 minúta)')+'</button>'+
@@ -261,8 +280,11 @@ function resultScreen(){
  var cA=calc(S.ans,'A'),cB=calc(S.ans,'B'),order=cA.pct<=cB.pct?['A','B']:['B','A'];
  var cs={A:cA,B:cB};
  var h='<section class="screen"><div class="lab">Výsledok</div><h2 style="margin:8px 0 20px">Tvoja <span class="hl'+order[0]+'">pripravenosť</span></h2>';
+ var g=greens(S.ans);
+ h+='<div class="share top"><div class="bigsq">'+squares(S.ans)+'</div><p class="gcount"><strong>Zelené: '+g+' zo 6.</strong>'+(CH?' Výsledok, ktorý Ti prišiel: '+squares(CH)+' (zelené: '+greens(CH)+' zo 6).':'')+'</p><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Vyzvať blízkych</button><p class="note shnote" style="margin-top:8px">Pošleš svoje štvorčeky a odkaz na test. Kto ho otvorí, uvidí Tvoj výsledok a môže ho porovnať so svojím.</p></div>';
  order.forEach(function(p){h+=scoreCard(p,cs[p],gaps(S.ans,p))});
- h+='<div class="share"><div class="lab" style="color:var(--ink)">Poslať blízkym</div><pre class="sq" id="sqtxt">'+shareText(S.ans)+'</pre><button class="btn" id="shr" style="background:var(--grn);color:var(--ink)">Zdieľať výsledok</button><p class="note" id="shrnote" style="margin-top:8px">Pošli to rodine, kamarátom alebo kolegom. Uvidia len štvorčeky a percentá.</p></div>';
+ h+='<div class="share"><div class="lab" style="color:var(--ink)">Poslať blízkym</div><pre class="sq" id="sqtxt">'+shareText(S.ans)+'</pre><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Zdieľať výsledok</button><p class="note shnote" style="margin-top:8px">Pošli to rodine, kamarátom alebo kolegom. Uvidia len štvorčeky a percentá.</p></div>';
+ h+='<p class="by">Pripravil <a href="https://milanobetko.com" target="_blank" rel="noopener">Milan Obetko</a></p>';
  h+='<div id="retake"><button class="btn alt" id="rt">Urobiť test znova</button></div></section>';
  return h;
 }
@@ -274,7 +296,7 @@ function partScreen(p){
  var gapSecs={};if(S.done)gaps(S.ans,p).forEach(function(q){gapSecs[q.sec]=1});
  var list=SEC[p].filter(function(s){return !s.plan&&!s.foot}),withGap=list.filter(function(s){return gapSecs[s.id]}),rest=list.filter(function(s){return !gapSecs[s.id]});
  var ordered=withGap.concat(rest);
- var h='<section class="screen"><div class="parthead '+p+'"><p class="claim">Be prepared, or prepare to fail.</p><div class="lab ph" style="color:var(--ink)">Časť <span class="badge">'+NUM[p]+'</span></div><h2>'+PART[p].name+'</h2></div><div class="intro">'+(p==='A'?KOINTRO:AIINTRO)+'</div>'+videoBlock(p)+
+ var h='<section class="screen"><button class="back" data-go="intro"><span aria-hidden="true">←</span> Späť na Plán A</button><div class="parthead '+p+'"><p class="claim">Be prepared, or prepare to fail.</p><div class="lab ph" style="color:var(--ink)">Časť <span class="badge">'+NUM[p]+'</span></div><h2>'+PART[p].name+'</h2></div><details class="why"><summary><span>'+(p==='A'?'Prečo sa tým vôbec zaoberať?':'Prečo sa tým zaoberať práve teraz?')+'</span><span class="pm" aria-hidden="true"></span></summary><div class="dbody intro">'+(p==='A'?KOINTRO.replace('<p class="lead">Prečo sa tým vôbec zaoberať?</p>',''):AIINTRO)+'</div></details>'+videoBlock(p)+
  '<div style="height:14px"></div>';
  var mainL=ordered.filter(function(s){return !s.more||gapSecs[s.id]}),moreL=ordered.filter(function(s){return s.more&&!gapSecs[s.id]});
  function sec(s){return '<details id="s-'+s.id+'"><summary><span>'+s.t+'</span>'+'<span class="pm" aria-hidden="true"></span></summary><div class="dbody">'+s.h+'</div></details>'}
@@ -289,8 +311,8 @@ function partScreen(p){
 }
 function mailPlan(){
  var d=['Spoločne vyplniť kontakty, miesta stretnutia, náhradný kontakt, pravidlá spojenia a úlohy','Pripraviť vodu podľa počtu osôb a jedlo na tri dni v každej domácnosti','Skontrolovať lieky, lekárničky, hygienu a teplé oblečenie','Pripraviť doklady, hotovosť, papierové mapy a kontakty','Pripraviť osobnú evakuačnú batožinu pre každého a rozdeliť spoločné vybavenie','Overiť núdzový prístup k účtom, offline zálohy a dohodnúť overovaciu frázu','Vyskúšať rádio, baterky, powerbanky, SMS a prejsť si postup odchodu'];
- var b='Plán B: príprava za 7 dní\n\n'+d.map(function(t,i){return 'Deň '+(i+1)+': '+t}).join('\n')+'\n\nKaždé tri mesiace krátka kontrola zásob a batérií, raz ročne spoločné prejdenie celého plánu.\n\nCelý plán: https://plan-a.sk';
- return 'mailto:?subject='+encodeURIComponent('Plán B: príprava za 7 dní')+'&body='+encodeURIComponent(b);
+ var b='Plán A: príprava za 7 dní\n\n'+d.map(function(t,i){return 'Deň '+(i+1)+': '+t}).join('\n')+'\n\nKaždé tri mesiace krátka kontrola zásob a batérií, raz ročne spoločné prejdenie celého plánu.\n\nCelý plán: '+BASE;
+ return 'mailto:?subject='+encodeURIComponent('Plán A: príprava za 7 dní')+'&body='+encodeURIComponent(b);
 }
 function render(){
  var h='';
@@ -330,8 +352,8 @@ document.addEventListener('click',function(e){
  if(t.id==='back'){if(S.i===0)go('intro');else go('q',{i:S.i-1});return}
  if(t.id==='back2'){go('q',{i:2});return}
  if(t.id==='cont'){go('q',{i:3});return}
- if(t.id==='shr'||t.hasAttribute('data-shp')){var isP=t.hasAttribute('data-shp'),tx=isP?PAGETXT:shareText(S.ans),nt=isP?t.parentNode.querySelector('.shpnote'):$('#shrnote');
-  var cp=function(){try{navigator.clipboard.writeText(tx).then(function(){nt.textContent='Skopírované. Vlož to do správy.'},function(){nt.textContent='Označ text vyššie a skopíruj ho.'})}catch(e){nt.textContent='Označ text vyššie a skopíruj ho.'}};
+ if(t.hasAttribute('data-shr')||t.hasAttribute('data-shp')){var isP=t.hasAttribute('data-shp'),tx=isP?PAGETXT:shareText(S.ans),nt=t.parentNode.querySelector(isP?'.shpnote':'.shnote');
+  var cp=function(){try{navigator.clipboard.writeText(tx).then(function(){nt.textContent='Skopírované. Vlož to do správy.'},function(){nt.textContent='Kopírovanie sa nepodarilo. Text nájdeš nižšie v bloku Poslať blízkym.'})}catch(e){nt.textContent='Kopírovanie sa nepodarilo. Text nájdeš nižšie v bloku Poslať blízkym.'}};
   if(navigator.share){navigator.share({text:tx}).catch(function(err){if(err&&err.name!=='AbortError')cp()})}else cp();
   return}
  if(t.id==='rt'){$('#retake').innerHTML='<div class="confirm"><strong>Naozaj vymazať odpovede a začať znova?</strong><div class="btns"><button class="btn sm" id="rtyes">Áno, vymazať</button><button class="btn sm alt" id="rtno">Zrušiť</button></div></div>';return}
@@ -344,8 +366,9 @@ document.addEventListener('click',function(e){
   return;
  }
 });
+var CH=null;try{CH=dec(new URLSearchParams(location.search).get('v'))}catch(e){}
 load();
-if(S.done)S.screen='intro';
+if(S.done)S.screen=CH?'result':'intro';
 render();
 </script>
 </body>
