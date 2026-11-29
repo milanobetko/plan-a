@@ -279,7 +279,7 @@ function resultScreen(){
  var cs={A:cA,B:cB};
  var h='<section class="screen"><div class="lab">Výsledok</div><h2 style="margin:8px 0 20px">Tvoja <span class="hl'+order[0]+'">pripravenosť</span></h2>';
  var g=greens(S.ans);
- h+='<div class="share top"><div class="bigsq">'+squares(S.ans)+'</div><p class="gcount"><strong>'+g+' zo 6 zelených.</strong>'+(CH?' Výsledok, ktorý Ti prišiel: '+squares(CH)+' ('+greens(CH)+' zo 6).':'')+'</p><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Vyzvať blízkych</button><p class="note shnote" style="margin-top:8px">Pošleš svoje štvorčeky a odkaz na test. Kto ho otvorí, uvidí Tvoj výsledok a môže ho porovnať so svojím.</p></div>';
+ h+='<div class="share top"><div class="bigsq">'+squares(S.ans)+'</div><p class="gcount"><strong>Zelené: '+g+' zo 6.</strong>'+(CH?' Výsledok, ktorý Ti prišiel: '+squares(CH)+' (zelené: '+greens(CH)+' zo 6).':'')+'</p><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Vyzvať blízkych</button><p class="note shnote" style="margin-top:8px">Pošleš svoje štvorčeky a odkaz na test. Kto ho otvorí, uvidí Tvoj výsledok a môže ho porovnať so svojím.</p></div>';
  order.forEach(function(p){h+=scoreCard(p,cs[p],gaps(S.ans,p))});
  h+='<div class="share"><div class="lab" style="color:var(--ink)">Poslať blízkym</div><pre class="sq" id="sqtxt">'+shareText(S.ans)+'</pre><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Zdieľať výsledok</button><p class="note shnote" style="margin-top:8px">Pošli to rodine, kamarátom alebo kolegom. Uvidia len štvorčeky a percentá.</p></div>';
  h+='<p class="by">Pripravil <a href="https://milanobetko.com" target="_blank" rel="noopener">Milan Obetko</a></p>';
