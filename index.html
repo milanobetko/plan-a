@@ -34,7 +34,8 @@ header.top{border-bottom:2px solid var(--ink);background:var(--paper)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-top:6px;padding-bottom:6px}
 .brand{font-family:var(--mo);font-weight:700;font-size:16px;letter-spacing:.14em;background:none;border:0;padding:8px 0}
 .ver{font-family:var(--mo);color:var(--ink);text-align:right;padding-left:10px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.claimline{font-family:var(--mo);font-weight:700;font-size:15px;margin:0 0 18px}
+.claimline{font-family:var(--mo);font-weight:700;font-size:15px;margin:0 0 10px}
+.why2{font-size:15px;line-height:1.4;margin:0 0 16px;max-width:46ch}
 .ver a{font-size:11px;color:var(--grey);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;letter-spacing:.04em;padding:2px 0}
 main{padding:16px 0 40px;min-height:70vh}
 .screen{animation:in .28s ease-out}
@@ -251,7 +252,7 @@ function renderNav(){
 function introScreen(){
  var started=answered()>0&&!S.done;
  var chb=(CH&&!S.done)?'<div class="chal"><div class="lab" style="color:var(--ink)">Výzva pre Teba</div><div class="bigsq">'+squares(CH)+'</div><p>Toto je výsledok človeka, ktorý Ti poslal odkaz. <strong>Koľko zelených máš Ty?</strong></p></div>':'';
- return '<section class="screen">'+chb+'<h1><span class="hlG">Pripraveným</span> šťastie praje</h1><p class="sub">Alebo: Zľahčovanie, obavy, zámerná nevedomosť ani nádej nie sú riešením.</p><p class="claimline">Pripravenosť je Tvoj <span class="hlG">plán A</span></p>'+
+ return '<section class="screen">'+chb+'<h1><span class="hlG">Pripraveným</span> šťastie praje</h1><p class="sub">Alebo: Zľahčovanie, obavy, zámerná nevedomosť ani nádej nie sú riešením.</p><p class="claimline">Pripravenosť je Tvoj <span class="hlG">plán A</span></p><p class="why2"><strong>Prečo tieto dve témy spolu?</strong> V oboch zlyhá to, na čo sa bežne spoliehaš: raz elektrina, voda a signál, raz hlas a tvár blízkeho. A v oboch rozhodne, čo máte s rodinou dohodnuté vopred.</p>'+
  '<div class="cards"><button class="pcard A" data-go="partA"><div class="row"><span class="badge">1</span><span class="t">Mimoriadne situácie</span></div><div class="d">Prvých 72 hodín: výpadky, povodeň, sirény.</div></button>'+
  '<button class="pcard B" data-go="partB"><div class="row"><span class="badge">2</span><span class="t">Hrozby AI doby</span></div><div class="d">Heslá, podvody a informácie bez internetu.</div></button></div>'+
  '<button class="btn" id="start">'+(S.done?'Pozrieť výsledok':started?'Pokračovať v teste':'Spustiť test (1 minúta)')+'</button>'+
