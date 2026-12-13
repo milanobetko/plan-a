@@ -197,8 +197,9 @@ var PTS={yes:2,part:1,no:0};
 function calc(ans,p){var pts=0,max=0;QS.forEach(function(q,i){if(q.p!==p)return;var a=ans[i];if(a==='na')return;max+=2;if(a in PTS)pts+=PTS[a]});return {pts:pts,max:max,pct:max?Math.round(pts/max*100):0}}
 function band(pct){return pct>=75?'Si pripravený':pct>=40?'Si na dobrej ceste':'Začínaš'}
 function gaps(ans,p){var no=[],pa=[];QS.forEach(function(q,i){if(q.p!==p)return;if(ans[i]==='no')no.push(q);else if(ans[i]==='part')pa.push(q)});return no.concat(pa).slice(0,3)}
-function shareText(ans){var m={yes:'🟩',part:'🟨',no:'⬛'},r={A:'',B:''};QS.forEach(function(q,i){r[q.p]+=(m[ans[i]]||'⬛')});return 'Plán A '+r.A+' '+r.B+'\nPripravenosť: mimoriadne situácie '+calc(ans,'A').pct+' %, hrozby AI doby '+calc(ans,'B').pct+' %\nA Ty? Test na 1 minútu:\n'+BASE+'?v='+enc(ans)+'\nPošli to tým, na ktorých Ti záleží.'}
-var PAGETXT='Plán A 🟩🟨⬛ 🟨⬛🟨\nPripravenosť na prvých 72 hodín a hrozby AI doby? Test na 1 minútu:\n'+BASE+'\nPošli to tým, na ktorých Ti záleží.';
+function shareText(ans){var m={yes:'🟩',part:'🟨',no:'⬛'},r={A:'',B:''};QS.forEach(function(q,i){r[q.p]+=(m[ans[i]]||'⬛')});return 'Plán A '+r.A+' '+r.B+'\nPripravenosť: mimoriadne situácie '+calc(ans,'A').pct+' %, hrozby AI doby '+calc(ans,'B').pct+' %\nA Ty? Test na 1 minútu:\n'+BASE+'?v='+enc(ans)+'\nPošli to trom, na ktorých Ti záleží.'}
+var FRAZA='Dohodnime sa na súkromnej fráze, ktorou si overíme, že nám volá naozaj niekto z nás. Povieme si ju osobne a nikam ju nezapíšeme.\nTest na 1 minútu: '+BASE;
+var PAGETXT='Plán A 🟩🟨⬛ 🟨⬛🟨\nPripravenosť na prvých 72 hodín a hrozby AI doby? Test na 1 minútu:\n'+BASE+'\nPošli to trom, na ktorých Ti záleží.';
 function enc(ans){var m={yes:'2',part:'1',no:'0'};return QS.map(function(q,i){return m[ans[i]]||'0'}).join('')}
 function dec(v){if(!/^[012]{6}$/.test(v||''))return null;var m={'2':'yes','1':'part','0':'no'};return v.split('').map(function(c){return m[c]})}
 function squares(ans){var m={yes:'🟩',part:'🟨',no:'⬛'},r={A:'',B:''};QS.forEach(function(q,i){r[q.p]+=(m[ans[i]]||'⬛')});return r.A+' '+r.B}
@@ -257,7 +258,7 @@ function introScreen(){
  '<button class="pcard B" data-go="partB"><div class="row"><span class="badge">2</span><span class="t">Hrozby AI doby</span></div><div class="d">Heslá, podvody a informácie bez internetu.</div></button></div>'+
  '<button class="btn" id="start">'+(S.done?'Pozrieť výsledok':started?'Pokračovať v teste':'Spustiť test (1 minúta)')+'</button>'+
  (S.done?'<div id="retake"><button class="lnk" id="rt">Urobiť test znova</button></div>':started?'<div id="retake"><button class="lnk" id="rt">Začať test odznova</button></div>':'<button class="lnk" data-go="partA">Preskočiť test a čítať</button>')+
- '<p class="note">6 otázok, odpoveď jedným ťuknutím. Bez registrácie a bez zbierania údajov.</p><div class="sharep"><button class="btn shp" data-shp="1">Poslať blízkym</button><p class="note shpnote" style="margin-top:8px">Pošli odkaz rodine, kamarátom alebo kolegom.</p></div></section>';
+ '<p class="note">6 otázok, odpoveď jedným ťuknutím. Bez registrácie a bez zbierania údajov.</p><div class="sharep"><button class="btn shp" data-shp="1">Poslať blízkym</button><button class="btn alt" data-wa="p" style="margin-top:10px">Poslať cez WhatsApp</button><p class="note shpnote" style="margin-top:8px">Pošli odkaz rodine, kamarátom alebo kolegom.</p></div></section>';
 }
 function qScreen(){
  var q=QS[S.i],n=S.i+1,cur=S.ans[S.i];
@@ -284,7 +285,7 @@ function resultScreen(){
  var cs={A:cA,B:cB};
  var h='<section class="screen"><div class="lab">Výsledok</div><h2 style="margin:8px 0 20px">Tvoja <span class="hl'+order[0]+'">pripravenosť</span></h2>';
  var g=greens(S.ans);
- h+='<div class="share top"><div class="bigsq">'+squares(S.ans)+'</div><p class="gcount"><strong>Zelené: '+g+' zo 6.</strong>'+(CH?' Výsledok, ktorý Ti prišiel: '+squares(CH)+' (zelené: '+greens(CH)+' zo 6).':'')+'</p><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Vyzvať blízkych</button><p class="note shnote" style="margin-top:8px">Pošleš svoje štvorčeky a odkaz na test. Kto ho otvorí, uvidí Tvoj výsledok a môže ho porovnať so svojím.</p></div>';
+ h+='<div class="share top"><div class="bigsq">'+squares(S.ans)+'</div><p class="gcount"><strong>Zelené: '+g+' zo 6.</strong>'+(CH?' Výsledok, ktorý Ti prišiel: '+squares(CH)+' (zelené: '+greens(CH)+' zo 6).':'')+'</p><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Vyzvať blízkych</button><button class="btn alt" data-wa="r" style="margin-top:10px">Poslať cez WhatsApp</button><button class="btn alt" data-wa="f" style="margin-top:10px">Dohodni si frázu s rodinou</button><p class="note shnote" style="margin-top:8px">Pošleš svoje štvorčeky a odkaz na test. Kto ho otvorí, uvidí Tvoj výsledok a môže ho porovnať so svojím.</p></div>';
  order.forEach(function(p){h+=scoreCard(p,cs[p],gaps(S.ans,p))});
  h+='<div class="share"><div class="lab" style="color:var(--ink)">Poslať blízkym</div><pre class="sq" id="sqtxt">'+shareText(S.ans)+'</pre><button class="btn" data-shr="1" style="background:var(--grn);color:var(--ink)">Zdieľať výsledok</button><p class="note shnote" style="margin-top:8px">Pošli to rodine, kamarátom alebo kolegom. Uvidia len štvorčeky a percentá.</p></div>';
  h+='<p class="by">Pripravil <a href="https://milanobetko.com" target="_blank" rel="noopener">Milan Obetko</a></p>';
@@ -310,7 +311,7 @@ function partScreen(p){
  if(!S.done)h+='<div class="hint" style="margin-top:18px">Chceš vedieť, ktoré kroky sú pre teba najdôležitejšie? <button class="lnk" style="display:inline;width:auto;padding:0;margin:0" data-go="'+(answered()>0?'q':'intro')+'">Urob test (1 minúta)</button>.</div>';
  var ft=SEC[p].filter(function(s){return s.foot});
  if(ft.length)h+='<div class="foot">'+ft.map(function(s){return '<div id="s-'+s.id+'"><h3>'+s.t+'</h3><div class="dbody" style="padding:12px 0 0">'+s.h+'</div></div>'}).join('')+'</div>';
- return h+'<div class="sharep"><button class="btn shp" data-shp="1">Poslať blízkym</button><p class="note shpnote" style="margin-top:8px">Pošli odkaz rodine, kamarátom alebo kolegom.</p></div></section>';
+ return h+'<div class="sharep"><button class="btn shp" data-shp="1">Poslať blízkym</button><button class="btn alt" data-wa="p" style="margin-top:10px">Poslať cez WhatsApp</button><p class="note shpnote" style="margin-top:8px">Pošli odkaz rodine, kamarátom alebo kolegom.</p></div></section>';
 }
 function mailPlan(){
  var d=['Spoločne vyplniť kontakty, miesta stretnutia, náhradný kontakt, pravidlá spojenia a úlohy','Pripraviť vodu podľa počtu osôb a jedlo na tri dni v každej domácnosti','Skontrolovať lieky, lekárničky, hygienu a teplé oblečenie','Pripraviť doklady, hotovosť, papierové mapy a kontakty','Pripraviť osobnú evakuačnú batožinu pre každého a rozdeliť spoločné vybavenie','Overiť núdzový prístup k účtom, offline zálohy a dohodnúť overovaciu frázu','Vyskúšať rádio, baterky, powerbanky, SMS a prejsť si postup odchodu'];
@@ -355,6 +356,7 @@ document.addEventListener('click',function(e){
  if(t.id==='back'){if(S.i===0)go('intro');else go('q',{i:S.i-1});return}
  if(t.id==='back2'){go('q',{i:2});return}
  if(t.id==='cont'){go('q',{i:3});return}
+ if(t.hasAttribute('data-wa')){var k=t.getAttribute('data-wa'),wt=k==='p'?PAGETXT:k==='f'?FRAZA:shareText(S.ans);window.open('https://wa.me/?text='+encodeURIComponent(wt),'_blank');return}
  if(t.hasAttribute('data-shr')||t.hasAttribute('data-shp')){var isP=t.hasAttribute('data-shp'),tx=isP?PAGETXT:shareText(S.ans),nt=t.parentNode.querySelector(isP?'.shpnote':'.shnote');
   var cp=function(){try{navigator.clipboard.writeText(tx).then(function(){nt.textContent='Skopírované. Vlož to do správy.'},function(){nt.textContent='Kopírovanie sa nepodarilo. Text nájdeš nižšie v bloku Poslať blízkym.'})}catch(e){nt.textContent='Kopírovanie sa nepodarilo. Text nájdeš nižšie v bloku Poslať blízkym.'}};
   if(navigator.share){navigator.share({text:tx}).catch(function(err){if(err&&err.name!=='AbortError')cp()})}else cp();
